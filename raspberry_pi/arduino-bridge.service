@@ -1,0 +1,26 @@
+[Unit]
+Description=Arduino Webhook Bridge - HiveFlow IoT
+Documentation=https://github.com/YOUR_USERNAME/arduino-temp-webhook
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /home/pi/arduino_bridge/arduino_bridge.py
+WorkingDirectory=/home/pi/arduino_bridge
+User=pi
+Group=dialout
+
+# Environment variables (edit these values)
+Environment="WEBHOOK_URL=https://api.hiveflow.ai/api/triggers/flow/YOUR_FLOW_ID/YOUR_TOKEN"
+Environment="PUERTO_SERIAL=/dev/ttyACM0"
+
+# Automatic restart
+Restart=always
+RestartSec=10
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

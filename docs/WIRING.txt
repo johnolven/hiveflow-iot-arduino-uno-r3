@@ -1,0 +1,97 @@
+# ============================================================
+# WIRING DIAGRAM - Arduino UNO R3
+# ============================================================
+#
+#                     ARDUINO UNO R3
+#                    ┌─────────────────┐
+#                    │                 │
+#      LCD RS ───────┤ D12         D13 │
+#      LCD E  ───────┤ D11         D12 │
+#      LED B  ───────┤ D10 (PWM)   D11 │
+#      LED G  ───────┤ D9  (PWM)   D10 │
+#                    │ D8          D9  │
+#      DHT11  ───────┤ D7          D8  │
+#      LED R  ───────┤ D6  (PWM)   D7  │
+#      LCD D4 ───────┤ D5          D6  │
+#      LCD D5 ───────┤ D4          D5  │
+#      LCD D6 ───────┤ D3          D4  │
+#      LCD D7 ───────┤ D2          D3  │
+#                    │ D1 (TX)     D2  │
+#                    │ D0 (RX)     D1  │
+#                    │                 │
+#                    │ A0          GND ├───── Common GND
+#                    │ A1          5V  ├───── Common 5V
+#                    │ A2          3.3V│
+#      HW-503 ───────┤ A0          VIN │
+#                    │                 │
+#                    └─────────────────┘
+#
+# ============================================================
+# COMPONENTS AND DETAILED CONNECTIONS
+# ============================================================
+#
+# LCD TC1602A (16x2 non-I2C)
+# ─────────────────────────────────────
+# LCD Pin    │ Connection
+# ─────────────────────────────────────
+# 1  VSS     │ GND
+# 2  VDD     │ 5V
+# 3  V0      │ GND (or 10K potentiometer for contrast)
+# 4  RS      │ Arduino D12
+# 5  RW      │ GND
+# 6  E       │ Arduino D11
+# 7  D0      │ Do not connect
+# 8  D1      │ Do not connect
+# 9  D2      │ Do not connect
+# 10 D3      │ Do not connect
+# 11 D4      │ Arduino D5
+# 12 D5      │ Arduino D4
+# 13 D6      │ Arduino D3
+# 14 D7      │ Arduino D2
+# 15 A       │ 5V (with 220Ω resistor for backlight)
+# 16 K       │ GND
+#
+# HW-507 (DHT11 Sensor - Temperature and Humidity)
+# ─────────────────────────────────────
+# HW-507 Pin │ Connection
+# ─────────────────────────────────────
+# S          │ Arduino D7
+# +          │ 5V
+# -          │ GND
+#
+# HW-503 (Thermistor - Analog Temperature)
+# ─────────────────────────────────────
+# HW-503 Pin │ Connection
+# ─────────────────────────────────────
+# S          │ Arduino A0
+# +          │ 5V
+# -          │ GND
+#
+# HW-478 (RGB LED SMD 5050 - Common Cathode)
+# ─────────────────────────────────────
+# HW-478 Pin │ Connection
+# ─────────────────────────────────────
+# R          │ Arduino D9 (through 220Ω resistor)
+# G          │ Arduino D10 (through 220Ω resistor)
+# B          │ Arduino D6 (through 220Ω resistor)
+# -          │ GND
+#
+# ============================================================
+# IMPORTANT NOTES
+# ============================================================
+#
+# 1. 220Ω resistors are necessary for the RGB LED
+#    to limit current and prevent damage to the LEDs.
+#
+# 2. LCD contrast is controlled with the V0 pin:
+#    - Connect to GND = maximum contrast
+#    - Use 10K potentiometer for fine adjustment
+#
+# 3. The DHT11 needs 1-2 seconds to stabilize
+#    after power-on.
+#
+# 4. The HW-503 thermistor gives analog readings that are
+#    converted to temperature using the Steinhart-Hart
+#    equation.
+#
+# ============================================================
